@@ -13,7 +13,10 @@ module FaspBase
     def host_meta
       links = [ {
         "href" => FaspBase.base_url,
-        "rel" => "https://fasp.dev/ns#baseUrl"
+        "rel" => "https://fasp.dev/ns#baseUrl",
+        "titles" => {
+          "default" => FaspBase.fasp_name
+        }
       } ]
 
       links << {
