@@ -34,7 +34,10 @@ class HostMetaTest < ActionDispatch::IntegrationTest
       "links" => [
         {
           "href" => "http://fasp.example.com/fasp",
-          "rel" => "https://fasp.dev/ns#baseUrl"
+          "rel" => "https://fasp.dev/ns#baseUrl",
+          "titles" => {
+            "default" => FaspBase.fasp_name
+          }
         },
         {
           "href" => "http://fasp.example.com/registration/new",
@@ -51,7 +54,10 @@ class HostMetaTest < ActionDispatch::IntegrationTest
       "links" => [
         {
           "href" => "http://fasp.example.com/fasp",
-          "rel" => "https://fasp.dev/ns#baseUrl"
+          "rel" => "https://fasp.dev/ns#baseUrl",
+          "titles" => {
+            "default" => FaspBase.fasp_name
+          }
         }
       ]
     }
