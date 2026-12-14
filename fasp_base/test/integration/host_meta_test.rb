@@ -6,13 +6,13 @@ class HostMetaTest < ActionDispatch::IntegrationTest
   end
 
   test "manual registration" do
-    includes_base_url_and_registation
+    includes_base_url_and_registration
   end
 
   test "registration with invite code" do
     fasp_base_settings(:registration).update!(value: "invite_only")
 
-    includes_base_url_and_registation
+    includes_base_url_and_registration
   end
 
   test "automatic registration" do
@@ -29,7 +29,7 @@ class HostMetaTest < ActionDispatch::IntegrationTest
 
   private
 
-  def includes_base_url_and_registation
+  def includes_base_url_and_registration
     expected = {
       "links" => [
         {
