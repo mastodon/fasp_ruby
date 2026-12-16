@@ -32,7 +32,7 @@ class RegistrationTest < ActionDispatch::IntegrationTest
     assert_no_difference [ -> { FaspBase::User.count }, -> { FaspBase::Server.count } ] do
       post fasp_base.registration_path,
         params: {
-          registration: {
+          manual_registration: {
             email: "user",
             password: "pw",
             password_confirmation: "op",
@@ -50,7 +50,7 @@ class RegistrationTest < ActionDispatch::IntegrationTest
     assert_no_difference [ -> { FaspBase::User.count }, -> { FaspBase::Server.count } ] do
       post fasp_base.registration_path,
         params: {
-          registration: {
+          manual_registration: {
             email: "user@example.com",
             password: "super_secret",
             password_confirmation: "super_secret",
@@ -68,7 +68,7 @@ class RegistrationTest < ActionDispatch::IntegrationTest
     assert_difference [ -> { FaspBase::User.count }, -> { FaspBase::Server.count } ], 1 do
       post fasp_base.registration_path,
         params: {
-          registration: {
+          manual_registration: {
             email: "user@example.com",
             password: "super_secret",
             password_confirmation: "super_secret",
@@ -86,21 +86,21 @@ class RegistrationTest < ActionDispatch::IntegrationTest
     assert_equal "https://fedi.example.com/fasp", new_server.base_url
   end
 
-  test "registration with valid data and `return_to_server` redirects to special endpoint using given id" do
-    get fasp_base.new_registration_path(return_to_server: "abc123")
+  test "registration with valid data and `return_id` redirects to special endpoint using given id" do
+    get fasp_base.new_registration_path(return_id: "abc123")
 
     assert_difference [ -> { FaspBase::User.count }, -> { FaspBase::Server.count } ], 1 do
       post fasp_base.registration_path, params: valid_params
     end
 
-    assert_redirected_to "https://fedi.example.com/fasp/registration_completion?return_id=abc123"
+    assert_redirected_to "https://fedi.example.com/fasp/registration/completion?return_id=abc123"
   end
 
   private
 
   def valid_params
     {
-      registration: {
+      manual_registration: {
         email: "user@example.com",
         password: "super_secret",
         password_confirmation: "super_secret",
@@ -117,7 +117,7 @@ class RegistrationTest < ActionDispatch::IntegrationTest
     assert_response :not_found
 
     post fasp_base.registration_path, params: {
-      registration: {
+      manual_registration: {
         email: "user@example.com",
         password: "super_secret",
         password_confirmation: "super_secret",
