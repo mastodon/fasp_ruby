@@ -2,7 +2,7 @@
   <%=t ".sign_up" %>
 <% end %>
 
-<%= form_with model: @registration, url: fasp_base.registration_path do |form| %>
+<%= form_with model: @registration, url: fasp_base.registration_path, data: { turbo: false } do |form| %>
   <% if form.object.errors.any? %>
     <ul>
       <% form.object.errors.full_messages.each do |message| %>

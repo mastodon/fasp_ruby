@@ -1,6 +1,7 @@
 module FaspBase
   class Fasp::RegistrationsController < ApplicationController
     skip_authentication
+    skip_forgery_protection
 
     before_action :registration_allowed
 
