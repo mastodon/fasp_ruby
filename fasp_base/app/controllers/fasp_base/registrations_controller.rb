@@ -5,7 +5,7 @@ module FaspBase
     before_action :registration_allowed
 
     def new
-      session[:return_to_server] = params[:return_to_server] if params[:return_to_server].present?
+      session[:return_id] = params[:return_id] if params[:return_id].present?
 
       @registration = ManualRegistration.new
     end
@@ -32,17 +32,17 @@ module FaspBase
     private
 
     def redirect_to_proper_target
-      if session[:return_to_server].present?
-        query = { return_id: session.delete(:return_to_server) }
+      if session[:return_id].present?
+        query = { return_id: session.delete(:return_id) }
 
-        redirect_to @registration.server.url("/registration_completion?#{query.to_query}"), allow_other_host: true
+        redirect_to @registration.server.url("/registration/completion?#{query.to_query}"), allow_other_host: true
       else
         redirect_to server_path(@registration.server)
       end
     end
 
     def registration_params
-      params.require(:registration)
+      params.require(:manual_registration)
         .permit(:email, :base_url, :password, :password_confirmation, :invitation_code)
     end
 
