@@ -31,6 +31,7 @@ module FaspBase
         .to_return(status: 401)
 
       signatures_stub = stub_request(:get, @uri)
+        .with { |r| r.headers["Signature-Input"].nil? }
         .to_return_json(
           body: @json_object,
           headers: { "content-type" => "application/activity+json"
